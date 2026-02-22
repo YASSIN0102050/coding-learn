@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Free programming education for African youth – learn Python, JavaScript, web development, AI basics, freelancing & remote jobs."/>
+  <title>Code for Change – Empower African Youth</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --text: #e2e8f0;
+      --text-light: #94a3b8;
+      --gradient: linear-gradient(135deg, #2563eb, #7c3aed);
+      --success: #10b981;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--gradient);
+      padding: 5rem 1.5rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.12) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    header p { font-size: 1.25rem; max-width: 700px; margin: 0 auto; opacity: 0.95; }
+
+    nav {
+      background: rgba(30,41,59,0.9);
+      backdrop-filter: blur(10px);
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(56,189,248,0.15);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a, nav button, nav span {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    nav a:hover, nav button:hover { color: var(--accent); transform: translateY(-2px); }
+
+    #user-info { display: none; align-items: center; gap: 1rem; }
+
+    .section { padding: 5rem 5% 4rem; max-width: 1400px; margin: 0 auto; }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      padding-left: 1rem;
+      border-left: 5px solid var(--accent);
+    }
+
+    .track-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 1.8rem;
+      transition: all 0.35s ease;
+      border: 1px solid rgba(56,189,248,0.08);
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      border-color: rgba(56,189,248,0.25);
+    }
+
+    .card.completed {
+      border-color: var(--success) !important;
+      background: linear-gradient(to bottom, #1e293b, #172033);
+    }
+
+    .card.completed::after {
+      content: "✓ Completed";
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--success);
+      color: white;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .card h3 { font-size: 1.5rem; margin-bottom: 0.8rem; color: var(--accent); }
+
+    .card p { color: var(--text-light); margin-bottom: 1.2rem; }
+
+    .level-tag {
+      display: inline-block;
+      background: rgba(56,189,248,0.15);
+      color: var(--accent);
+      padding: 0.35rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    iframe {
+      width: 100%;
+      height: 320px;
+      border: none;
+      border-radius: 12px;
+      margin-top: 1rem;
+      background: #000;
+    }
+
+    .actions {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      padding: 0.9rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 1rem;
+    }
+
+    .complete-btn { background: var(--success); color: white; }
+    .complete-btn:hover { background: #059669; transform: translateY(-2px); }
+
+    .quiz-btn { background: var(--accent); color: white; }
+    .quiz-btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+    .pathway {
+      background: linear-gradient(135deg, #1e293b, #111827);
+      padding: 2.5rem;
+      border-radius: 16px;
+      margin: 3rem 0;
+      text-align: center;
+    }
+
+    footer {
+      background: #0d1421;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      font-size: 0.95rem;
+      color: var(--text-light);
+      border-top: 1px solid #1e293b;
+    }
+
+    /* MODALS */
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.95);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 1rem;
+    }
+
+    .modal-content {
+      background: var(--card);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.6);
+    }
+
+    .modal-header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid rgba(148,163,184,0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 { font-size: 1.6rem; color: var(--accent); }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--text-light);
+      cursor: pointer;
+    }
+
+    .modal-body { padding: 2rem; }
+
+    /* QUIZ */
+    #quiz-modal .modal-content { max-width: 760px; width: 100%; }
+
+    #quiz-progress { font-size: 1.1rem; margin-bottom: 1rem; color: var(--accent); }
+
+    #question-text { font-size: 1.35rem; margin-bottom: 2rem; line-height: 1.5; }
+
+    #options { display: grid; gap: 1rem; margin-bottom: 2rem; }
+
+    .option {
+      padding: 1.1rem 1.4rem;
+      background: #334155;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 1.05rem;
+    }
+
+    .option:hover { background: #475569; }
+
+    .option.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.15);
+    }
+
+    #next-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #next-btn:disabled {
+      background: #475569;
+      cursor: not-allowed;
+    }
+
+    #quiz-result {
+      text-align: center;
+      padding: 2rem 1rem;
+      display: none;
+    }
+
+    #score {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 1rem 0;
+    }
+
+    /* CHATBOT */
+    #chat-toggle {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 68px;
+      height: 68px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 2rem;
+      box-shadow: 0 10px 30px rgba(56,189,248,0.4);
+      cursor: pointer;
+      z-index: 999;
+      transition: all 0.3s;
+    }
+
+    #chat-toggle:hover { transform: scale(1.1); }
+
+    #chat-window {
+      position: fixed;
+      bottom: 110px;
+      right: 30px;
+      width: 380px;
+      height: 520px;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 1000;
+    }
+
+    .chat-header {
+      background: var(--gradient);
+      padding: 1rem 1.5rem;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 1.5rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: #0f172a;
+    }
+
+    .message {
+      max-width: 85%;
+      padding: 0.9rem 1.2rem;
+      border-radius: 18px;
+      line-height: 1.4;
+    }
+
+    .user-msg {
+      align-self: flex-end;
+      background: var(--accent);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bot-msg {
+      align-self: flex-start;
+      background: #334155;
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-input-area {
+      padding: 1rem;
+      background: var(--card);
+      border-top: 1px solid rgba(148,163,184,0.2);
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    #chat-input {
+      flex: 1;
+      padding: 0.9rem 1.2rem;
+      background: #334155;
+      border: 1px solid rgba(148,163,184,0.3);
+      border-radius: 9999px;
+      color: white;
+    }
+
+    #send-chat {
+      background: var(--accent);
+      color: white;
+      border: none;
+      width: 48px;
+      border-radius: 9999px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 4rem 1rem 3rem; }
+      .modal-content { max-width: 96%; }
+      #chat-window { width: 92%; right: 4%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Code for Change</h1>
+  <p>Free, high-quality programming & digital skills education — built for African youth to learn, build, earn, and compete globally.</p>
+</header>
+
+<nav>
+  <a href="#fundamentals">Fundamentals</a>
+  <a href="#core-languages">Core Languages</a>
+  <a href="#modern-stack">Modern Stack</a>
+  <a href="#earn">Earn & Jobs</a>
+  
+  <div id="user-info">
+    <span id="user-greet" style="font-weight:500;"></span>
+    <button id="logout-btn" class="btn" style="padding:0.5rem 1rem;font-size:0.95rem;">Logout</button>
+  </div>
+  
+  <button id="login-btn" class="btn" style="background:var(--accent);padding:0.6rem 1.4rem;">Login</button>
+</nav>
+
+<section id="fundamentals" class="section">
+  <h2 class="section-title">Programming Fundamentals</h2>
+  <div class="track-grid">
+    <div class="card">
+      <div class="level-tag">Beginner</div>
+      <h3>HTML & CSS</h3>
+      <p>Master structure & styling — build beautiful, responsive websites from day one.</p>
+      <iframe src="https://www.youtube.com/embed/videoseries?list=PL4cUxeGkcC9ivBf_eKCPIAYDWFkIb29pV" title="Net Ninja - Modern HTML & CSS" allowfullscreen></iframe>
+    </div>
+
+    <div class="card">
+      <div class="level-tag">Beginner</div>
+      <h3>JavaScript – Basics</h3>
+      <p>Variables, functions, DOM, events — the language of the web.</p>
+      <iframe src="https://www.youtube.com/embed/W6NZfCO5SIk" title="freeCodeCamp - JavaScript Full Course" allowfullscreen></iframe>
+    </div>
+
+    <div class="card">
+      <div class="level-tag">Beginner → Intermediate</div>
+      <h3>Git & GitHub</h3>
+      <p>Version control — essential for collaboration and real-world projects.</p>
+      <iframe src="https://www.youtube.com/embed/RGOj5yH7evk" title="freeCodeCamp - Git and GitHub for Beginners" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="core-languages" class="section">
+  <h2 class="section-title">Core Programming Languages</h2>
+  <div class="track-grid">
+
+    <div class="card" id="card-python">
+      <div class="level-tag">Most Popular 2026</div>
+      <h3>Python</h3>
+      <p>AI, data, automation, web backends — easiest & most demanded language today.</p>
+      <iframe src="https://www.youtube.com/embed/rfscVS0vtbw" title="freeCodeCamp - Learn Python - Full Course" allowfullscreen></iframe>
+      <div class="actions">
+        <button class="btn complete-btn" data-lang="python">I've Finished This Playlist ✅</button>
+        <button class="btn quiz-btn" data-lang="python" style="display:none;">Take 30-Question Professional Quiz</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="level-tag">High Demand</div>
+      <h3>JavaScript / TypeScript</h3>
+      <p>Web, full-stack, mobile — TypeScript adds safety for serious projects.</p>
+      <iframe src="https://www.youtube.com/embed/30LWjhZ96n4" title="Net Ninja - Modern JavaScript Tutorial" allowfullscreen></iframe>
+      <div class="actions">
+        <button class="btn complete-btn" data-lang="javascript">I've Finished This Playlist ✅</button>
+        <button class="btn quiz-btn" data-lang="javascript" style="display:none;">Take Quiz (Coming Soon)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="level-tag">Enterprise / Android</div>
+      <h3>Java</h3>
+      <p>Backend systems, Android apps, big companies — timeless & stable.</p>
+      <iframe src="https://www.youtube.com/embed/eIrMbAQSU34" title="freeCodeCamp - Java Full Course" allowfullscreen></iframe>
+      <div class="actions">
+        <button class="btn complete-btn" data-lang="java">I've Finished This Playlist ✅</button>
+        <button class="btn quiz-btn" data-lang="java" style="display:none;">Take Quiz (Coming Soon)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="level-tag">Systems / Games</div>
+      <h3>C++</h3>
+      <p>Performance-critical software, games, embedded systems.</p>
+      <iframe src="https://www.youtube.com/embed/8jLOx1hD3_o" title="freeCodeCamp - C++ Tutorial for Beginners" allowfullscreen></iframe>
+      <div class="actions">
+        <button class="btn complete-btn" data-lang="cpp">I've Finished This Playlist ✅</button>
+        <button class="btn quiz-btn" data-lang="cpp" style="display:none;">Take Quiz (Coming Soon)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="level-tag">Modern & Growing</div>
+      <h3>Go (Golang)</h3>
+      <p>Fast, concurrent backend & cloud-native development.</p>
+      <iframe src="https://www.youtube.com/embed/un6ZyFkqFKo" title="freeCodeCamp - Go / Golang Crash Course" allowfullscreen></iframe>
+      <div class="actions">
+        <button class="btn complete-btn" data-lang="go">I've Finished This Playlist ✅</button>
+        <button class="btn quiz-btn" data-lang="go" style="display:none;">Take Quiz (Coming Soon)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="level-tag">Future-Proof</div>
+      <h3>Rust</h3>
+      <p>Safe systems programming — replacing C++ in many critical areas.</p>
+      <iframe src="https://www.youtube.com/embed/5C_HPTJg5kc" title="freeCodeCamp - Rust Course" allowfullscreen></iframe>
+      <div class="actions">
+        <button class="btn complete-btn" data-lang="rust">I've Finished This Playlist ✅</button>
+        <button class="btn quiz-btn" data-lang="rust" style="display:none;">Take Quiz (Coming Soon)</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="modern-stack" class="section">
+  <h2 class="section-title">Modern Full-Stack & Frameworks</h2>
+  <div class="track-grid">
+    <div class="card">
+      <div class="level-tag">Frontend Powerhouse</div>
+      <h3>React</h3>
+      <p>Build dynamic, component-based user interfaces used by top companies.</p>
+      <iframe src="https://www.youtube.com/embed/SqcY0GlETPk" title="Net Ninja - React Tutorial" allowfullscreen></iframe>
+    </div>
+    <div class="card">
+      <div class="level-tag">Backend JS</div>
+      <h3>Node.js + Express</h3>
+      <p>JavaScript on the server — full-stack with one language.</p>
+      <iframe src="https://www.youtube.com/embed/Oe421EPjeBE" title="Net Ninja - Node.js & Express Tutorial" allowfullscreen></iframe>
+    </div>
+    <div class="card">
+      <div class="level-tag">Databases</div>
+      <h3>SQL & Databases</h3>
+      <p>Store & query data — PostgreSQL, MySQL basics every developer needs.</p>
+      <iframe src="https://www.youtube.com/embed/7S_tz1z_5bA" title="freeCodeCamp - SQL Tutorial" allowfullscreen></iframe>
+    </div>
+  </div>
+  <div class="pathway">
+    <h3>Suggested Learning Pathway 2026</h3>
+    <p>HTML/CSS + JS → Python or TypeScript → React + Node.js → Portfolio → Freelance/Remote Jobs</p>
+  </div>
+</section>
+
+<section id="earn" class="section">
+  <h2 class="section-title">Earn from Code & Find Jobs</h2>
+  <div class="track-grid">
+    <div class="card">
+      <h3>Freelancing 101</h3>
+      <p>Upwork, Fiverr, building profiles, proposals, first clients — African success stories.</p>
+      <iframe src="https://www.youtube.com/embed/7gIy3xylBoc" title="Freelancing for Beginners" allowfullscreen></iframe>
+    </div>
+    <div class="card">
+      <h3>Remote Jobs Guide</h3>
+      <p>LinkedIn, remote.co, international applications, resumes that pass ATS.</p>
+      <iframe src="https://www.youtube.com/embed/2OD5tK8L2zA" title="How to Get Remote Developer Jobs" allowfullscreen></iframe>
+    </div>
+    <div class="card">
+      <h3>Build a Portfolio</h3>
+      <p>Projects that impress recruiters — GitHub + live demos.</p>
+      <iframe src="https://www.youtube.com/embed/G8rY4zP7P5w" title="How to Build a Developer Portfolio" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <script>document.write(new Date().getFullYear());</script> Code for Change | Built with passion by Yassin Mohamed<br>
+  Empowering the next generation of African developers.
+</footer>
+
+<!-- LOGIN MODAL -->
+<div id="login-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Login to Save Progress</h2>
+      <button class="close-modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="login-form">
+        <input type="email" id="email" placeholder="your@email.com" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit" class="btn" style="width:100%;margin-top:1rem;">Login / Demo Account</button>
+      </form>
+      <p style="margin-top:1.5rem;text-align:center;color:var(--text-light);font-size:0.95rem;">
+        No real account needed for demo • Progress saved in browser
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ MODAL -->
+<div id="quiz-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 id="quiz-title">Python Mastery Quiz</h2>
+      <button class="close-modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="quiz-progress">Question <span id="q-num">1</span>/30</div>
+      <div id="question-text"></div>
+      <div id="options"></div>
+      <button id="next-btn" disabled>Next Question →</button>
+      
+      <div id="quiz-result">
+        <h3>Your Score</h3>
+        <div id="score">0/30</div>
+        <p id="score-message"></p>
+        <button id="restart-quiz" class="btn">Restart Quiz</button>
+        <button id="close-quiz-result" class="btn" style="background:#64748b;margin-left:0.5rem;">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<button id="chat-toggle" title="Ask AI Tutor">💬</button>
+
+<div id="chat-window">
+  <div class="chat-header">
+    <strong>AI Programming Tutor (Grok-powered)</strong>
+    <button id="close-chat" style="background:none;border:none;color:white;font-size:1.4rem;">✕</button>
+  </div>
+  <div id="chat-messages" class="chat-messages"></div>
+  <div class="chat-input-area">
+    <input id="chat-input" placeholder="Ask anything... e.g. debug my Python code" autocomplete="off">
+    <button id="send-chat">Send</button>
+  </div>
+</div>
+
+<script>
+// =============== DATA ===============
+const pythonQuestions = [
+  { question: "1. What is the correct way to declare a variable in Python?", options: ["var x = 5;", "x = 5", "int x = 5;", "let x = 5;"], answer: 1 },
+  { question: "2. What will be the output of print(2 ** 3)?", options: ["6", "8", "9", "5"], answer: 1 },
+  { question: "3. Which keyword is used to define a function?", options: ["func", "def", "function", "define"], answer: 1 },
+  { question: "4. How do you create an empty list?", options: ["list = {}", "list = []", "list = ()", "list = <>"], answer: 1 },
+  { question: "5. What symbol starts a single-line comment?", options: ["//", "/* */", "#", "--"], answer: 2 },
+  { question: "6. What does len() return for a list or string?", options: ["The type", "The length", "The sum", "The maximum"], answer: 1 },
+  { question: "7. Which data structure is mutable?", options: ["Tuple", "List", "String", "All immutable"], answer: 1 },
+  { question: "8. What is 'hello'.upper()?", options: ["hello", "HELLO", "Hello", "Error"], answer: 1 },
+  { question: "9. Correct way to import math module?", options: ["include math", "import math", "from math", "use math"], answer: 1 },
+  { question: "10. Purpose of if __name__ == '__main__': ?", options: ["Define main", "Run only when executed directly", "Create loop", "Import"], answer: 1 },
+  { question: "11. for i in range(5): print(i) outputs?", options: ["1 2 3 4 5", "0 1 2 3 4", "5 4 3 2 1", "Error"], answer: 1 },
+  { question: "12. Best loop when you know iteration count?", options: ["while", "for", "do-while", "repeat"], answer: 1 },
+  { question: "13. Correct if-statement syntax?", options: ["if x > 5 then:", "if x > 5:", "if (x > 5)", "if x > 5 do"], answer: 1 },
+  { question: "14. First element of list my_list?", options: ["my_list[1]", "my_list.first", "my_list[0]", "my_list.get(0)"], answer: 2 },
+  { question: "15. What does the 'in' keyword test?", options: ["Only dict keys", "Membership in any iterable", "Both", "None"], answer: 1 },
+  { question: "16. Add item to end of list?", options: [".add()", ".append()", ".push()", ".insert(0)"], answer: 1 },
+  { question: "17. A Python dictionary is?", options: ["Ordered list", "Key-value pairs", "Immutable set", "Sequence"], answer: 1 },
+  { question: "18. How to create a tuple?", options: ["{}", "[]", "()", "<>"], answer: 2 },
+  { question: "19. Exception when dividing by zero?", options: ["ValueError", "ZeroDivisionError", "TypeError", "IndexError"], answer: 1 },
+  { question: "20. Open file for reading?", options: ["open('file.txt', 'r')", "read('file.txt')", "file.open()", "File('file.txt')"], answer: 0 },
+  { question: "21. Difference between == and is?", options: ["== value, is identity", "Both same", "is for value", "== for identity"], answer: 0 },
+  { question: "22. Define a class?", options: ["class MyClass:", "def MyClass:", "class: MyClass", "MyClass = class"], answer: 0 },
+  { question: "23. What is 'self' in class methods?", options: ["Reference to instance", "A variable", "The class", "None"], answer: 0 },
+  { question: "24. Inherit from Parent class?", options: ["class Child(Parent):", "class Child inherits Parent", "Child : Parent", "inherit Parent"], answer: 0 },
+  { question: "25. lambda creates?", options: ["Anonymous function", "Loop", "Class", "Variable"], answer: 0 },
+  { question: "26. Sort list in-place?", options: [".sort()", ".sorted()", "sort(list)", "order()"], answer: 0 },
+  { question: "27. [1,2,3] + [4,5] equals?", options: ["[1,2,3,4,5]", "Error", "12345", "[1,2,3][4,5]"], answer: 0 },
+  { question: "28. Get user input?", options: ["input()", "get()", "read()", "scanf()"], answer: 0 },
+  { question: "29. Module for regular expressions?", options: ["regex", "re", "regexp", "pattern"], answer: 1 },
+  { question: "30. What does pip do?", options: ["Python package installer", "Python interpreter", "Print function", "None"], answer: 0 }
+];
+
+let currentUser = null;
+let currentLang = '';
+let currentQuestionIndex = 0;
+let score = 0;
+let selectedAnswer = null;
+let questions = [];
+
+let chatHistory = [
+  {
+    role: "system",
+    content: "You are a friendly, patient, and encouraging AI programming tutor named Grok Tutor. You specialize in helping African youth learn Python, JavaScript, web development, Git, freelancing, remote jobs, and AI basics. Explain concepts clearly with simple examples, use code snippets when helpful, stay positive, and keep answers focused & concise unless more detail is requested."
+  }
+];
+
+// =============== HELPERS ===============
+function saveCompletion(lang) {
+  localStorage.setItem(`completed_${lang}`, 'true');
+}
+
+function isCompleted(lang) {
+  return localStorage.getItem(`completed_${lang}`) === 'true';
+}
+
+function loadCompletionStatus() {
+  document.querySelectorAll('.complete-btn').forEach(btn => {
+    const lang = btn.dataset.lang;
+    const quizBtn = btn.nextElementSibling;
+    const card = btn.closest('.card');
+    if (isCompleted(lang)) {
+      btn.style.display = 'none';
+      quizBtn.style.display = 'block';
+      if (card) card.classList.add('completed');
+    }
+  });
+}
+
+function showModal(modalId) {
+  document.getElementById(modalId).style.display = 'flex';
+}
+
+function hideModal(modalId) {
+  document.getElementById(modalId).style.display = 'none';
+}
+
+function login(email) {
+  currentUser = { name: email.split('@')[0] || 'Student' };
+  localStorage.setItem('user', JSON.stringify(currentUser));
+  updateUIAfterLogin();
+}
+
+function logout() {
+  localStorage.removeItem('user');
+  currentUser = null;
+  document.getElementById('user-info').style.display = 'none';
+  document.getElementById('login-btn').style.display = 'block';
+}
+
+function updateUIAfterLogin() {
+  if (!currentUser) return;
+  document.getElementById('user-greet').textContent = `👋 ${currentUser.name}`;
+  document.getElementById('user-info').style.display = 'flex';
+  document.getElementById('login-btn').style.display = 'none';
+}
+
+// =============== QUIZ ===============
+function startQuiz(lang) {
+  currentLang = lang;
+  if (lang === 'python') {
+    questions = pythonQuestions;
+    document.getElementById('quiz-title').textContent = 'Python Mastery Quiz – 30 Questions';
+  } else {
+    document.getElementById('quiz-title').textContent = `${lang.toUpperCase()} Quiz – Coming Soon`;
+    document.getElementById('quiz-result').style.display = 'block';
+    document.getElementById('score').innerHTML = '🚧';
+    document.getElementById('score-message').innerHTML = `<strong>Professional quiz for ${lang.toUpperCase()} is under development.<br>Python quiz is fully ready now.</strong>`;
+    showModal('quiz-modal');
+    return;
+  }
+
+  currentQuestionIndex = 0;
+  score = 0;
+  selectedAnswer = null;
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('next-btn').disabled = true;
+  loadQuestion();
+  showModal('quiz-modal');
+}
+
+function loadQuestion() {
+  const q = questions[currentQuestionIndex];
+  document.getElementById('q-num').textContent = currentQuestionIndex + 1;
+  document.getElementById('question-text').textContent = q.question;
+
+  const optionsDiv = document.getElementById('options');
+  optionsDiv.innerHTML = '';
+
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option';
+    div.textContent = opt;
+    div.onclick = () => selectOption(i, div);
+    optionsDiv.appendChild(div);
+  });
+
+  selectedAnswer = null;
+  document.getElementById('next-btn').disabled = true;
+}
+
+function selectOption(index, element) {
+  document.querySelectorAll('.option').forEach(el => el.classList.remove('selected'));
+  element.classList.add('selected');
+  selectedAnswer = index;
+  document.getElementById('next-btn').disabled = false;
+}
+
+function nextQuestion() {
+  if (selectedAnswer === questions[currentQuestionIndex].answer) score++;
+
+  currentQuestionIndex++;
+  if (currentQuestionIndex < questions.length) {
+    loadQuestion();
+  } else {
+    showQuizResult();
+  }
+}
+
+function showQuizResult() {
+  const percent = Math.round((score / questions.length) * 100);
+  document.getElementById('score').textContent = `${score}/${questions.length} (${percent}%)`;
+  
+  let message = '';
+  if (percent >= 90) message = '🏆 Outstanding! You are ready for real projects.';
+  else if (percent >= 70) message = '🎉 Great job! Review a few topics and you’ll be pro.';
+  else if (percent >= 50) message = '👍 Solid effort. Re-watch the playlist and try again.';
+  else message = '💪 Keep learning! The playlist + this quiz will help you improve fast.';
+
+  document.getElementById('score-message').innerHTML = message;
+  document.getElementById('quiz-result').style.display = 'block';
+}
+
+// =============== CHATBOT ===============
+function addMessage(text, isUser = false) {
+  const messagesDiv = document.getElementById('chat-messages');
+  const msgDiv = document.createElement('div');
+  msgDiv.className = `message ${isUser ? 'user-msg' : 'bot-msg'}`;
+  msgDiv.textContent = text;
+  messagesDiv.appendChild(msgDiv);
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
+
+async function getGrokResponse(userMessage) {
+  // ── SAFE DEMO VERSION ── (replace with real backend proxy in production)
+  return `Hey! 👋 (Demo mode)\n\nYou asked: "${userMessage}"\n\nI'm your friendly coding tutor. Try asking me to explain a Python concept, debug some code, or give freelancing tips! Paste any code or error and I'll help step-by-step. 🚀`;
+}
+
+async function sendChatMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage(text, true);
+  input.value = '';
+
+  const thinking = document.createElement('div');
+  thinking.className = 'message bot-msg';
+  thinking.textContent = 'Grok is thinking...';
+  document.getElementById('chat-messages').appendChild(thinking);
+  document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+
+  const reply = await getGrokResponse(text);
+
+  thinking.remove();
+  addMessage(reply);
+}
+
+// =============== EVENT LISTENERS ===============
+document.addEventListener('DOMContentLoaded', () => {
+  const savedUser = localStorage.getItem('user');
+  if (savedUser) {
+    currentUser = JSON.parse(savedUser);
+    updateUIAfterLogin();
+  }
+
+  loadCompletionStatus();
+
+  document.querySelectorAll('.complete-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.lang;
+      saveCompletion(lang);
+      btn.style.display = 'none';
+      btn.nextElementSibling.style.display = 'block';
+      btn.closest('.card').classList.add('completed');
+    });
+  });
+
+  document.querySelectorAll('.quiz-btn').forEach(btn => {
+    btn.addEventListener('click', () => startQuiz(btn.dataset.lang));
+  });
+
+  document.getElementById('login-btn').addEventListener('click', () => showModal('login-modal'));
+  
+  document.getElementById('login-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim();
+    if (email) {
+      login(email);
+      hideModal('login-modal');
+    }
+  });
+
+  document.getElementById('logout-btn').addEventListener('click', logout);
+
+  document.querySelectorAll('.close-modal').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const modal = btn.closest('.modal');
+      if (modal) modal.style.display = 'none';
+    });
+  });
+
+  document.getElementById('next-btn').addEventListener('click', nextQuestion);
+  
+  document.getElementById('restart-quiz').addEventListener('click', () => {
+    startQuiz(currentLang);
+  });
+  
+  document.getElementById('close-quiz-result').addEventListener('click', () => {
+    hideModal('quiz-modal');
+  });
+
+  const chatToggle = document.getElementById('chat-toggle');
+  const chatWindow = document.getElementById('chat-window');
+  const closeChat = document.getElementById('close-chat');
+  const sendBtn = document.getElementById('send-chat');
+  const chatInput = document.getElementById('chat-input');
+
+  let firstOpen = true;
+
+  chatToggle.addEventListener('click', () => {
+    chatWindow.style.display = 'flex';
+    if (firstOpen) {
+      addMessage("Hey there! 👋 I'm your Grok-powered coding tutor — ready to help with Python, JavaScript, debugging, web dev, freelancing tips, or anything else you're learning. What would you like to talk about?", false);
+      firstOpen = false;
+    }
+  });
+
+  closeChat.addEventListener('click', () => {
+    chatWindow.style.display = 'none';
+  });
+
+  sendBtn.addEventListener('click', sendChatMessage);
+
+  chatInput.addEventListener('keypress', e => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendChatMessage();
+    }
+  });
+
+  document.querySelectorAll('.modal').forEach(modal => {
+    modal.addEventListener('click', e => {
+      if (e.target === modal) modal.style.display = 'none';
+    });
+  });
+
+  if (!localStorage.getItem('visited')) {
+    setTimeout(() => {
+      alert("👋 Welcome to Code for Change!\nLogin to save your progress.\nFinish any playlist → take the pro quiz → chat with the AI tutor anytime!");
+      localStorage.setItem('visited', 'true');
+    }, 1200);
+  }
+});
+</script>
+</body>
+</html>
